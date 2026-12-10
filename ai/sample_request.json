@@ -1,0 +1,16 @@
+{
+  "tutor": {"username": "sam", "favoriteSubjects": ["Computer Science", "Math"],
+            "description": "Good at Python, data structures and calculus"},
+  "history": [{"subject": "Computer Science", "course": "CS 101"}],
+  "tutee_ratings": {"ana": 4.8, "ben": 3.0},
+  "posts": [
+    {"id": "1", "tutee": "ana", "subject": "Computer Science", "course": "CS 101",
+     "description": "Need help with Python loops and functions", "createdAt": "2026-12-10T02:00:00Z"},
+    {"id": "2", "tutee": "ben", "subject": "Art", "course": "ART 101",
+     "description": "Color theory and sketching basics", "createdAt": "2026-12-09T20:00:00Z"},
+    {"id": "3", "tutee": "cara", "subject": "Math", "course": "MATH 201",
+     "description": "Struggling with derivatives and integrals", "createdAt": "2026-12-08T09:00:00Z"},
+    {"id": "4", "tutee": "dan", "subject": "History", "course": "HIST 101",
+     "description": "Essay help on the Philippine revolution", "createdAt": "2026-12-10T04:00:00Z"}
+  ]
+}
