@@ -1,7 +1,7 @@
 # Study First – AI Post Recommender
 
 > **Artificial Intelligence final project** · Collaboration with the 3rd-year *Study First* team
-> Authors: `Nina Rica A. Dimaano, Andrea Sophia D. Mercado, and Mervin L. Debalucos` · Course: `CS 414 & CS 412` · Instructor: `Dr. Francis Jesmar Montalbo` · Date: `December 2026`
+> Authors: `Nina Rica A. Dimaano`, `Andrea Sophia D. Mercado`, and `Mervin L. Debalucos` · Course: `CS 414 & CS 412`/`CS-4102` · Instructor: `Dr. Francis Jesmar Montalbo` · Date: `December 2026`
 
 An AI feature for **Study First**, a peer-tutoring app (tutors and students, similar in spirit to Angkas but for tutoring). It ranks the open help requests on the **Browse Posts** screen so that each tutor sees the requests that fit them best first.
 
@@ -241,4 +241,4 @@ Findings:
 
 ## 11. Acknowledgments
 
-Thanks to the 3rd-year *Study First* team for the app and for coordinating the integration: `Raymond F. Acuzar, Zyra M. Ballesteros, and Tremonti C. Canatuan`.
+Thanks to the 3rd-year *Study First* team for the app and for coordinating the integration: `Raymond F. Acuzar`, `Zyra M. Ballesteros`, and `Tremonti C. Canatuan`.
