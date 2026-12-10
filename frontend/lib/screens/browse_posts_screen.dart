@@ -4,6 +4,7 @@ import '../data/app_state.dart';
 import '../data/subjects.dart';
 import '../models/models.dart';
 import 'profile_screen.dart';
+import '../services/ai_service.dart';
 
 class BrowsePostsScreen extends StatefulWidget {
   const BrowsePostsScreen({super.key});
@@ -16,11 +17,42 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
   String _selectedSubject = 'All subjects';
   final _courseSearchController = TextEditingController();
 
+  // AI recommendations: postId -> recommendation
+  Map<String, RecommendedPost> _recs = {};
+  bool _loadingRecs = false;
+
   @override
   void initState() {
     super.initState();
     _courseSearchController.addListener(() {
       setState(() {});
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadRecs());
+  }
+
+  Future<void> _loadRecs() async {
+    final appState = context.read<AppState>();
+    final user = appState.currentUser;
+    if (user == null) return;
+
+    final open = appState.posts
+        .where((p) =>
+            p.status == PostStatus.open &&
+            p.tutee.toLowerCase() != user.username.toLowerCase())
+        .toList();
+    if (open.isEmpty) return;
+
+    setState(() => _loadingRecs = true);
+    final recs = await AiService.recommendPosts(
+      tutor: user,
+      openPosts: open,
+      sessions: appState.sessions,
+      users: appState.users,
+    );
+    if (!mounted) return;
+    setState(() {
+      _recs = {for (final r in recs) r.postId: r};
+      _loadingRecs = false;
     });
   }
 
@@ -49,7 +81,8 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
     final openPosts = appState.posts.where((p) {
       if (p.status != PostStatus.open) return false;
       // Exclude own posts
-      if (p.tutee.toLowerCase() == currentUser.username.toLowerCase()) return false;
+      if (p.tutee.toLowerCase() == currentUser.username.toLowerCase())
+        return false;
       // Filter by subject
       if (_selectedSubject != 'All subjects') {
         if (p.subject != _selectedSubject) return false;
@@ -62,6 +95,12 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
       }
       return true;
     }).toList();
+
+    // AI ranking: highest score first (falls back to normal order if no recs)
+    if (_recs.isNotEmpty) {
+      openPosts.sort((a, b) =>
+          (_recs[b.id]?.score ?? -1).compareTo(_recs[a.id]?.score ?? -1));
+    }
 
     return DefaultTabController(
       length: 2,
@@ -81,13 +120,16 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
             RefreshIndicator(
               onRefresh: () async {
                 await appState.syncFromFirestore();
+                await _loadRecs();
               },
               child: Column(
                 children: [
+                  if (_loadingRecs) const LinearProgressIndicator(),
                   // Filters Bar
                   Container(
                     padding: const EdgeInsets.all(16.0),
-                    color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.3),
+                    color: theme.colorScheme.surfaceContainerHighest
+                        .withOpacity(0.3),
                     child: Column(
                       children: [
                         Row(
@@ -161,7 +203,8 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
                               child: Center(
                                 child: Text(
                                   'No posts match your filters.',
-                                  style: TextStyle(fontSize: 16, color: Colors.grey),
+                                  style: TextStyle(
+                                      fontSize: 16, color: Colors.grey),
                                 ),
                               ),
                             ),
@@ -181,14 +224,15 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
                                 child: Padding(
                                   padding: const EdgeInsets.all(16.0),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
                                         children: [
                                           Chip(
                                             label: Text(post.subject),
-                                            backgroundColor:
-                                                theme.colorScheme.primaryContainer,
+                                            backgroundColor: theme
+                                                .colorScheme.primaryContainer,
                                           ),
                                           const SizedBox(width: 8),
                                           Text(
@@ -212,7 +256,8 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
                                             child: Text(
                                               'by @${post.tutee}',
                                               style: TextStyle(
-                                                color: theme.colorScheme.primary,
+                                                color:
+                                                    theme.colorScheme.primary,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
@@ -221,6 +266,35 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
                                       ),
                                       const SizedBox(height: 12),
                                       Text(post.description),
+                                      if (_recs[post.id] != null &&
+                                          _recs[post.id]!
+                                              .reasons
+                                              .isNotEmpty) ...[
+                                        const SizedBox(height: 10),
+                                        Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Icon(Icons.auto_awesome,
+                                                size: 16,
+                                                color:
+                                                    theme.colorScheme.tertiary),
+                                            const SizedBox(width: 6),
+                                            Expanded(
+                                              child: Text(
+                                                '${(_recs[post.id]!.score > 0.3) ? "Recommended: " : ""}'
+                                                '${_recs[post.id]!.reasons.join(" • ")}',
+                                                style: theme.textTheme.bodySmall
+                                                    ?.copyWith(
+                                                  color: theme
+                                                      .colorScheme.tertiary,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
                                       const SizedBox(height: 16),
                                       Row(
                                         children: [
@@ -239,24 +313,36 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
                                                 )
                                               : FilledButton.icon(
                                                   onPressed: () {
-                                                    final error = appState.sendOffer(post.id);
+                                                    final error = appState
+                                                        .sendOffer(post.id);
                                                     if (error != null) {
-                                                      ScaffoldMessenger.of(context)
+                                                      ScaffoldMessenger.of(
+                                                              context)
                                                           .showSnackBar(
-                                                        SnackBar(content: Text(error)),
+                                                        SnackBar(
+                                                            content:
+                                                                Text(error)),
                                                       );
                                                     } else {
-                                                      ScaffoldMessenger.of(context)
+                                                      ScaffoldMessenger.of(
+                                                              context)
                                                           .showSnackBar(
                                                         const SnackBar(
-                                                            content: Text('Request sent')),
+                                                            content: Text(
+                                                                'Request sent')),
                                                       );
                                                     }
                                                   },
-                                                  icon: const Icon(Icons.handshake, size: 16),
-                                                  label: const Text('Offer to tutor'),
+                                                  icon: const Icon(
+                                                      Icons.handshake,
+                                                      size: 16),
+                                                  label: const Text(
+                                                      'Offer to tutor'),
                                                   style: FilledButton.styleFrom(
-                                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 8),
                                                   ),
                                                 ),
                                         ],
@@ -295,10 +381,11 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
                       itemCount: pendingOffers.length,
                       itemBuilder: (context, index) {
                         final offer = pendingOffers[index];
-                        final post = appState.posts.cast<HelpPost?>().firstWhere(
-                              (p) => p?.id == offer.postId,
-                              orElse: () => null,
-                            );
+                        final post =
+                            appState.posts.cast<HelpPost?>().firstWhere(
+                                  (p) => p?.id == offer.postId,
+                                  orElse: () => null,
+                                );
 
                         return Card(
                           margin: const EdgeInsets.only(bottom: 12),
@@ -352,7 +439,8 @@ class _BrowsePostsScreenState extends State<BrowsePostsScreen> {
                                   child: OutlinedButton.icon(
                                     onPressed: () {
                                       appState.withdrawOffer(offer.id);
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
                                             content: Text('Offer withdrawn')),
                                       );

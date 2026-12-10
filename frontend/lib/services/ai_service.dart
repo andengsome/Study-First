@@ -15,7 +15,7 @@ class RecommendedPost {
 class AiService {
   // Android emulator -> host PC is 10.0.2.2. Real phone: use your PC's LAN IP.
   // Chrome / desktop: http://127.0.0.1:8000
-  static const String baseUrl = 'http://10.0.2.2:8000';
+  static const String baseUrl = 'http://127.0.0.1:8000';
 
   static Future<List<RecommendedPost>> recommendPosts({
     required UserProfile tutor,
@@ -50,7 +50,8 @@ class AiService {
         'tutee_ratings': {
           for (final p in openPosts)
             if (users[p.tutee.toLowerCase()]?.averageRating != null)
-              p.tutee.toLowerCase(): users[p.tutee.toLowerCase()]!.averageRating!,
+              p.tutee.toLowerCase():
+                  users[p.tutee.toLowerCase()]!.averageRating!,
         },
         'top_k': 50,
       };

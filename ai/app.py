@@ -1,8 +1,16 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from matcher import recommend
 
 app = FastAPI(title="Study First - AI Post Recommender")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],   # fine for a class demo; restrict in production
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class RecommendRequest(BaseModel):
