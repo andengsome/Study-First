@@ -23,11 +23,11 @@ This is a stand-in for tutoring demand, not Study First usage data.
 | Science | 3,684 | 2.9 | 28.7% |
 | History | 195 | 10.1 | 24.6% |
 
-![Questions per subject](ds/charts/finding1.png)
-![Wait for first answer](ds/charts/finding2.png)
-![Unanswered share](ds/charts/finding3.png)
-![Posting times](ds/charts/finding4.png)
-![Monthly volume](ds/charts/finding5.png)
+![Questions per subject](charts/finding1.png)
+![Wait for first answer](charts/finding2.png)
+![Unanswered share](charts/finding3.png)
+![Posting times](charts/finding4.png)
+![Monthly volume](charts/finding5.png)
 
 ## Recommendations
 1. Recruit tutors for Computer Science and Engineering first, and check Biology (54% unanswered).
