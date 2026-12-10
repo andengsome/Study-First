@@ -1,4 +1,4 @@
-# StudyFirst: Closing the Help Gap (Data Science Final Project)
+# Study First: Closing the Help Gap (Data Science Final Project)
 
 **Team:** Sorry, Study First (Nina Rica A. Dimaano, Andrea Sophia D. Mercado, Mervin L. Debalucos)
 **App studied:** [Study-First](https://github.com/Monay-mamon/Study-First), by our 3rd year collaborators
@@ -9,7 +9,7 @@ In which subjects do learners wait longest for help, or get none? (SDG 4, Target
 
 ## Data
 Stack Exchange API v2.3, 16,956 questions from 8 sites, 1 December 2025 to 30 November 2026.
-This is a stand-in for tutoring demand, not StudyFirst usage data.
+This is a stand-in for tutoring demand, not Study First usage data.
 
 ## Results
 | Subject | Questions | Median wait (hours) | Unanswered |
@@ -30,10 +30,10 @@ This is a stand-in for tutoring demand, not StudyFirst usage data.
 ## Recommendations
 1. Recruit tutors for Computer Science and Engineering first, and check Biology (54% unanswered).
 2. Rank tutor offers with content-based filtering (proposed; see the AI project).
-3. Have StudyFirst record time to first offer and requests with no offer.
+3. Have Study First record time to first offer and requests with no offer.
 
 ## Files
-- `StudyFirst_DataScience.ipynb`: collects, cleans and charts the data
+- `Study First_DataScience.ipynb`: collects, cleans and charts the data
 - `data/`: raw and summary CSV files
 - `charts/`: the five graphs
 - `docs/`: team study guide (PDF) and calculations (Excel)
