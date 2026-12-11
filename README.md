@@ -7,7 +7,7 @@
 
 | | |
 |---|---|
-| **Sorry, Study First** | ***Mervin L. Debalucos, Nina Rica A. Dimaano, Andrea Sophia D. Mercado |
+| **Sorry, Study First** | `Mervin L. Debalucos`, `Nina Rica A. Dimaano`, and `Andrea Sophia D. Mercado` |
 | **Course** | CS 414 & CS 412 · CS-4102 |
 | **Instructor** | Dr. Francis Jesmar Montalbo |
 | **Date** | December 11, 2026 |
