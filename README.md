@@ -1,4 +1,4 @@
-# StudyFirst Help Gap
+# Study First - Help Gap
 
 **In which subjects do learners wait longest for help, or get none at all?**
 
