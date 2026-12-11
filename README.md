@@ -2,38 +2,17 @@
 
 **In which subjects do learners wait longest for help, or get none at all?**
 
-Data Science Final Project, built with the 3rd-year team behind
-[**Study First**](https://github.com/Monay-mamon/Study-First), a campus peer tutoring app.
-Data: Stack Exchange API v2.3, 1 December 2025 to 30 November 2026.
+> **Data Science Final Project**, built with the 3rd-year team behind [**Study First**](https://github.com/Monay-mamon/Study-First), a campus peer tutoring app.
+> **Data**: Stack Exchange API v2.3, 1 December 2025 to 30 November 2026.
 
 | | |
 |---|---|
-| **Fourth-year team** | **Sorry, Study First:** Mervin L. Debalucos, Nina Rica A. Dimaano, Andrea Sophia D. Mercado |
-| **Third-year collaborators** | Raymond F. Acuzar, Zyra M. Ballesteros, Tremonti C. Canatuan |
+| **Sorry, Study First** | ***Mervin L. Debalucos, Nina Rica A. Dimaano, Andrea Sophia D. Mercado |
 | **Course** | CS 414 & CS 412 · CS-4102 |
 | **Instructor** | Dr. Francis Jesmar Montalbo |
-| **Date** | December 2026 |
+| **Date** | December 11, 2026 |
 | **Companion AI project** | [Study First AI Post Recommender](https://github.com/nina-dimaano/Study-First/tree/ai-recommendation) |
-| **Video** | [Watch the video presentation](https://drive.google.com/file/d/1WF_wE1PwKr7m8Ap6Ec3xc0fx5NaLj9Eb/view?usp=drive_link) |
-
----
-
-## Contents
-
-1. [Summary](#1-summary)
-2. [Background: the Study First app](#2-background-the-study-first-app)
-3. [Problem statement and objectives](#3-problem-statement-and-objectives)
-4. [Dataset](#4-dataset)
-5. [Methodology](#5-methodology)
-6. [Findings](#6-findings)
-7. [Recommendations for Study First](#7-recommendations-for-study-first)
-8. [Reusing the API and method](#8-reusing-the-api-and-method)
-9. [How to run](#9-how-to-run)
-10. [Output files and data dictionary](#10-output-files-and-data-dictionary)
-11. [Limitations](#11-limitations)
-12. [Project structure](#12-project-structure)
-13. [AI use](#13-ai-use)
-14. [References](#14-references)
+| **Video** | [Watch the here](https://drive.google.com/file/d/1WF_wE1PwKr7m8Ap6Ec3xc0fx5NaLj9Eb/view?usp=drive_link) |
 
 ---
 
@@ -379,14 +358,7 @@ Study-First/  (data-science branch)
 
 ---
 
-## 13. AI use
-
-Claude (Anthropic) suggested the data source, wrote the notebook and drafted the analysis
-text, slides and this README. The team ran the data collection.
-
----
-
-## 14. References
+## 13. References
 
 - Burtch, G., Lee, D., & Chen, Z. (2024). The consequences of generative AI for online
   knowledge communities. *Scientific Reports, 14*, 10413.
@@ -397,3 +369,9 @@ text, slides and this README. The team ran the data collection.
 - Monay-mamon. (2026). *Study-First* [Source code]. https://github.com/Monay-mamon/Study-First
 - ASEAN Foundation. *ASEAN Data Science Explorers Regional Finals 2021* (presentation format
   reference). https://www.youtube.com/watch?v=q91e75WxGD4
+
+---
+
+## 14. Acknowledgments
+
+Thanks to the 3rd-year *Study First* team for the app and for coordinating the integration: `Raymond F. Acuzar`, `Zyra M. Ballesteros`, and `Tremonti C. Canatuan`.
